@@ -32,6 +32,7 @@ const inputVariants = {
 };
 
 const backendUrl = import.meta.env.VITE_BACKEND_URL;
+const API_V1 = '/api/v1';
 
 function LoginPage() {
   const [username, setUsername] = useState('');
@@ -50,7 +51,7 @@ function LoginPage() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${backendUrl}/api/auth/login`, {
+      const response = await fetch(`${backendUrl}${API_V1}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),

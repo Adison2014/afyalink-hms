@@ -122,7 +122,7 @@ function DashboardPage() {
   const fetchAdminStats = useCallback(async () => {
     if (!token) return;
     try {
-      const response = await fetch(`${backendUrl}/api/admin/stats`, { headers: { 'Authorization': `Bearer ${token}` } });
+      const response = await fetch(`${backendUrl}/api/v1/admin/stats`, { headers: { 'Authorization': `Bearer ${token}` } });
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       const data = await response.json();
       setStats(data);
@@ -135,7 +135,7 @@ function DashboardPage() {
     if (!token) return;
     try {
       const today = new Date().toISOString().split('T')[0];
-      const response = await fetch(`${backendUrl}/api/appointments?date=${today}&status=Scheduled`, { headers: { 'Authorization': `Bearer ${token}` } });
+      const response = await fetch(`${backendUrl}/api/v1/appointments?date=${today}&status=Scheduled`, { headers: { 'Authorization': `Bearer ${token}` } });
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       const data = await response.json();
       setTodaysAppointmentsList(data);
@@ -147,7 +147,7 @@ function DashboardPage() {
   const fetchAppointmentStatusCounts = useCallback(async () => {
     if (!token) return;
     try {
-      const response = await fetch(`${backendUrl}/api/admin/appointment-status-counts`, { headers: { 'Authorization': `Bearer ${token}` } });
+      const response = await fetch(`${backendUrl}/api/v1/admin/appointment-status-counts`, { headers: { 'Authorization': `Bearer ${token}` } });
       if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
       const data = await response.json();
 
