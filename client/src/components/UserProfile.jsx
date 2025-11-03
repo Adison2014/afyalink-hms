@@ -27,7 +27,7 @@ function UserProfile() {
 
 const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
-const apiBackendUrl = backendUrl.replace('/api', '');
+const apiBackendUrl = backendUrl.replace('/api/v1', '');
 
 
   useEffect(() => {
@@ -46,7 +46,7 @@ const apiBackendUrl = backendUrl.replace('/api', '');
       toast.dismiss();
 
       try {
-        const response = await fetch(`${backendUrl}/api/users/profile`, {
+        const response = await fetch(`${backendUrl}/api/v1/users/profile`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
@@ -126,7 +126,7 @@ const apiBackendUrl = backendUrl.replace('/api', '');
         formData.append('profile_picture', selectedFile);
       }
 
-      const response = await fetch(`${backendUrl}/api/users/profile`, {
+      const response = await fetch(`${backendUrl}/api/v1/users/profile`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,
